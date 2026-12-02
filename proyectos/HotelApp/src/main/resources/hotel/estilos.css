@@ -1,0 +1,198 @@
+/* Estilos de HotelApp (colores y tarjetas) */
+
+.fondo {
+    -fx-background-color: #f2f4f8;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+    -fx-background-color: linear-gradient(to right, #1f3a5f, #35608f);
+    -fx-padding: 18 24 18 24;
+}
+.titulo {
+    -fx-text-fill: white;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+.subtitulo {
+    -fx-text-fill: #d6e2f0;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 12, 0, 0, 3);
+}
+.tarjeta-titulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+}
+.nota {
+    -fx-text-fill: #8a94a3;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Etiquetas de datos ---------- */
+.etiqueta-dato {
+    -fx-text-fill: #5b6676;
+    -fx-font-weight: bold;
+}
+.valor-dato {
+    -fx-text-fill: #222b38;
+}
+
+/* ---------- Mensajes de resultado ---------- */
+.res-neutro { -fx-text-fill: #8a94a3; -fx-font-size: 14px; }
+.res-ok     { -fx-text-fill: #1e8e3e; -fx-font-size: 14px; -fx-font-weight: bold; }
+.res-error  { -fx-text-fill: #d93025; -fx-font-size: 14px; -fx-font-weight: bold; }
+.res-aviso  { -fx-text-fill: #c27a00; -fx-font-size: 14px; -fx-font-weight: bold; }
+
+/* ---------- Botones ---------- */
+.button {
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-padding: 7 16 7 16;
+}
+.boton-principal {
+    -fx-background-color: #35608f;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.boton-principal:hover { -fx-background-color: #1f3a5f; }
+
+.boton-secundario {
+    -fx-background-color: #e4e8ee;
+    -fx-text-fill: #33405a;
+}
+.boton-secundario:hover { -fx-background-color: #d3d9e2; }
+
+.boton-reservar {
+    -fx-background-color: #c9a24d;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-padding: 9 22 9 22;
+}
+.boton-reservar:hover { -fx-background-color: #b08a36; }
+
+/* ---------- Campos de texto, listas ---------- */
+.text-field, .combo-box, .date-picker {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+.text-field:focused {
+    -fx-border-color: #35608f;
+}
+.list-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #e4e8ee;
+    -fx-border-radius: 6;
+}
+.list-cell {
+    -fx-padding: 8 10 8 10;
+}
+.list-cell:selected {
+    -fx-background-color: #dfe9f5;
+    -fx-text-fill: #1f3a5f;
+}
+
+
+/* =====================================================
+   MENÚ DE NAVEGACIÓN
+   ===================================================== */
+.barra-nav {
+    -fx-background-color: #162b47;
+    -fx-padding: 6 18 6 18;
+}
+.nav-boton {
+    -fx-background-color: transparent;
+    -fx-text-fill: #c4d3e6;
+    -fx-font-size: 14px;
+    -fx-padding: 8 18 8 18;
+}
+.nav-boton:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+}
+.nav-activo,
+.nav-activo:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.20);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* =====================================================
+   VISTA INICIO
+   ===================================================== */
+.bienvenida-titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+}
+.resumen {
+    -fx-background-radius: 10;
+    -fx-padding: 10;
+}
+.resumen.verde   { -fx-background-color: #e3f4e8; }
+.resumen.rojo    { -fx-background-color: #fce8e6; }
+.resumen.naranja { -fx-background-color: #fdf1dc; }
+.resumen-numero {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #222b38;
+}
+.resumen-texto {
+    -fx-text-fill: #5b6676;
+}
+
+/* =====================================================
+   COMPONENTE: TARJETA DE HABITACIÓN (tarjeta.fxml)
+   ===================================================== */
+.tarjeta-hab {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #e4e8ee;
+    -fx-border-radius: 12;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.10), 8, 0, 0, 2);
+}
+.tarjeta-hab-numero {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+}
+.tarjeta-hab-tipo {
+    -fx-font-size: 14px;
+    -fx-text-fill: #222b38;
+}
+.tarjeta-hab-precio {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b08a36;
+}
+.detalle {
+    -fx-text-fill: #5b6676;
+    -fx-font-size: 12px;
+}
+
+/* Insignias de estado */
+.insignia {
+    -fx-padding: 2 9 2 9;
+    -fx-background-radius: 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.estado-disponible    { -fx-background-color: #e3f4e8; -fx-text-fill: #1e8e3e; }
+.estado-ocupada       { -fx-background-color: #fce8e6; -fx-text-fill: #d93025; }
+.estado-mantenimiento { -fx-background-color: #fdf1dc; -fx-text-fill: #c27a00; }
+
+/* ScrollPane de la vista Habitaciones sin fondo propio */
+.scroll-transparente,
+.scroll-transparente > .viewport {
+    -fx-background-color: transparent;
+}

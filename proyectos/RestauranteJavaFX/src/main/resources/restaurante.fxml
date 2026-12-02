@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="581.0" prefWidth="285.0" style="-fx-background-color: #8EA9FF;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ReservaController">
+   <children>
+      <HBox prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <Label prefHeight="88.0" prefWidth="285.0" style="-fx-background-color: #7AD253;" text="RE:ESTAURANTE" textFill="WHITE">
+               <font>
+                  <Font size="30.0" />
+               </font>
+               <padding>
+                  <Insets left="32.0" />
+               </padding>
+            </Label>
+         </children>
+      </HBox>
+      <HBox prefHeight="20.0" prefWidth="285.0">
+         <children>
+            <TextArea fx:id="txtNombre" prefHeight="17.0" prefWidth="237.0" style="-fx-background-color: #00B050;" text="Nombre y Apellidos:">
+               <HBox.margin>
+                  <Insets left="24.0" right="24.0" />
+               </HBox.margin>
+            </TextArea>
+         </children>
+      </HBox>
+      <HBox prefHeight="51.0" prefWidth="285.0">
+         <children>
+            <VBox prefHeight="50.0" prefWidth="148.0">
+               <children>
+                  <Label prefHeight="17.0" prefWidth="53.0" text="Personas:">
+                     <VBox.margin>
+                        <Insets left="29.0" top="16.0" />
+                     </VBox.margin>
+                  </Label>
+                  <MenuButton fx:id="numPersonas" mnemonicParsing="false" style="-fx-background-color: #00B050;" text="nº" textFill="WHITE">
+                    <items>
+                      <MenuItem mnemonicParsing="false" text="1" />
+                      <MenuItem mnemonicParsing="false" text="2" />
+                        <MenuItem mnemonicParsing="false" text="3" />
+                        <MenuItem mnemonicParsing="false" text="4" />
+                        <MenuItem mnemonicParsing="false" text="5" />
+                        <MenuItem mnemonicParsing="false" text="6" />
+                        <MenuItem mnemonicParsing="false" text="7" />
+                        <MenuItem mnemonicParsing="false" text="8" />
+                    </items>
+                     <VBox.margin>
+                        <Insets left="81.0" top="-19.0" />
+                     </VBox.margin>
+                  </MenuButton>
+               </children>
+            </VBox>
+            <VBox prefHeight="50.0" prefWidth="148.0">
+               <children>
+                  <Label prefHeight="17.0" prefWidth="40.0" text="Mesa:">
+                     <VBox.margin>
+                        <Insets left="11.0" top="16.0" />
+                     </VBox.margin>
+                  </Label>
+                  <MenuButton fx:id="tipoMesa" mnemonicParsing="false" style="-fx-background-color: #00B050;" text="tipo" textFill="WHITE">
+                     <items>
+                        <MenuItem mnemonicParsing="false" text="Redonda" />
+                        <MenuItem mnemonicParsing="false" text="Cuadrada" />
+                        <MenuItem mnemonicParsing="false" text="Rectangular" />
+                        <MenuItem mnemonicParsing="false" text="Pentagonal" />
+                     </items>
+                     <VBox.margin>
+                        <Insets left="61.0" top="-19.0" />
+                     </VBox.margin>
+                  </MenuButton>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox prefHeight="51.0" prefWidth="285.0">
+         <children>
+            <VBox prefHeight="50.0" prefWidth="148.0">
+               <children>
+                  <MenuButton fx:id="hora" mnemonicParsing="false" prefHeight="25.0" prefWidth="95.0" style="-fx-background-color: #00B050;" text="Hora" textFill="WHITE">
+                     <items>
+                        <MenuItem mnemonicParsing="false" text="14:00" />
+                        <MenuItem mnemonicParsing="false" text="14:30" />
+                        <MenuItem mnemonicParsing="false" text="15:00" />
+                        <MenuItem mnemonicParsing="false" text="15:30" />
+                        <MenuItem mnemonicParsing="false" text="16:00" />
+                        <MenuItem mnemonicParsing="false" text="16:30" />
+                        <MenuItem mnemonicParsing="false" text="17:00" />
+                        <MenuItem mnemonicParsing="false" text="17:30" />
+                        <MenuItem mnemonicParsing="false" text="18:30" />
+                     </items>
+                     <VBox.margin>
+                        <Insets left="30.0" top="12.0" />
+                     </VBox.margin>
+                  </MenuButton>
+               </children>
+            </VBox>
+            <VBox prefHeight="50.0" prefWidth="148.0">
+               <children>
+                  <Label prefHeight="17.0" prefWidth="40.0" text="Fecha:">
+                     <VBox.margin>
+                        <Insets left="11.0" top="16.0" />
+                     </VBox.margin>
+                  </Label>
+                  <DatePicker fx:id="fecha" prefHeight="25.0" prefWidth="53.0" style="-fx-background-color: #00B050;">
+                     <VBox.margin>
+                        <Insets left="62.0" top="-19.0" />
+                     </VBox.margin>
+                  </DatePicker>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox prefHeight="69.0" prefWidth="285.0">
+         <children>
+            <TextArea fx:id="cosasExtras" prefHeight="55.0" prefWidth="237.0" style="-fx-background-color: #00B050;" text="Extras:">
+               <HBox.margin>
+                  <Insets bottom="10.0" left="24.0" right="24.0" top="10.0" />
+               </HBox.margin>
+            </TextArea>
+         </children>
+      </HBox>
+      <HBox prefHeight="173.0" prefWidth="285.0">
+         <children>
+            <TextArea fx:id="comentarios" prefHeight="55.0" prefWidth="237.0" style="-fx-background-color: #00B050;" text="Comentarios:">
+               <HBox.margin>
+                  <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
+               </HBox.margin>
+            </TextArea>
+         </children>
+      </HBox>
+      <HBox prefHeight="41.0" prefWidth="285.0">
+         <children>
+            <Button fx:id="boton" mnemonicParsing="false" onAction="#handleGuardar" prefHeight="25.0" prefWidth="237.0" style="-fx-background-color: #00B050;" text="Enviar" textFill="WHITE">
+               <HBox.margin>
+                  <Insets left="24.0" right="24.0" top="8.0" />
+               </HBox.margin>
+            </Button>
+         </children>
+      </HBox>
+      <HBox prefHeight="60.0" prefWidth="285.0">
+         <children>
+            <Label prefHeight="37.0" prefWidth="102.0" text="Cerramos los lunes">
+               <HBox.margin>
+                  <Insets left="91.0" top="11.0" />
+               </HBox.margin>
+            </Label>
+         </children>
+      </HBox>
+   </children>
+</VBox>

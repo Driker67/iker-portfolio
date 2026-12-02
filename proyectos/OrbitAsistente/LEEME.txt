@@ -1,0 +1,18 @@
+ORBIT - ASISTENTE PERSONAL CON VOZ
+
+1. Descomprime el ZIP.
+2. Abre index.html con Chrome o Edge.
+3. Pulsa el botón del micrófono y permite el acceso cuando el navegador lo solicite.
+4. Di una orden, por ejemplo: "Añadir tarea estudiar Java".
+5. Orbit reconocerá la orden, actualizará la lista y responderá en voz alta.
+6. Puedes activar o silenciar las respuestas habladas con el botón "Voz activada".
+
+Comandos disponibles:
+- Añadir tarea [nombre]
+- Mostrar tareas
+- Completar tarea [nombre exacto]
+- Eliminar todas las tareas
+- Modo oscuro / modo claro
+
+La entrada de voz usa el reconocimiento de voz del navegador y la respuesta hablada usa la síntesis de voz del navegador. Para usar el micrófono, abre la app en Chrome o Edge y concede permiso.
+Las tareas se guardan mientras la página está abierta. Al recargar, la lista se reinicia.

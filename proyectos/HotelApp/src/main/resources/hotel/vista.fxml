@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="fondo" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="hotel.HotelController">
+
+    <!-- ================= PARTE SUPERIOR: cabecera + menú ================= -->
+    <top>
+        <VBox>
+            <VBox styleClass="cabecera" spacing="2.0">
+                <Label text="HotelApp · Sistema de reservas" styleClass="titulo" />
+                <Label fx:id="subtituloHotel" text="Hotel" styleClass="subtitulo" />
+            </VBox>
+
+            <!-- Menú: cada botón enseña una vista distinta -->
+            <HBox styleClass="barra-nav" spacing="6.0">
+                <Button fx:id="navInicio" text="Inicio" styleClass="nav-boton" onAction="#irInicio" />
+                <Button fx:id="navHabitaciones" text="Habitaciones" styleClass="nav-boton" onAction="#irHabitaciones" />
+                <Button fx:id="navReservar" text="Reservar" styleClass="nav-boton" onAction="#irReservar" />
+                <Button text="Asistente de voz" styleClass="nav-boton" onAction="#abrirAsistenteVoz" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ================= CENTRO: las tres vistas (solo se ve una a la vez) ================= -->
+    <center>
+        <StackPane>
+
+            <!-- ========== VISTA 1: INICIO (bienvenida + habitaciones destacadas) ========== -->
+            <VBox fx:id="vistaInicio" spacing="18.0">
+                <padding>
+                    <Insets top="18.0" right="18.0" bottom="18.0" left="18.0" />
+                </padding>
+
+                <!-- Bienvenida -->
+                <VBox styleClass="tarjeta" spacing="10.0">
+                    <Label fx:id="textoBienvenida" text="Bienvenido" styleClass="bienvenida-titulo" />
+                    <Label fx:id="textoDescripcion" text="" styleClass="nota" />
+
+                    <HBox spacing="14.0">
+                        <VBox styleClass="resumen, verde" alignment="CENTER" prefWidth="150.0">
+                            <Label fx:id="resDisponibles" text="0" styleClass="resumen-numero" />
+                            <Label text="Disponibles" styleClass="resumen-texto" />
+                        </VBox>
+                        <VBox styleClass="resumen, rojo" alignment="CENTER" prefWidth="150.0">
+                            <Label fx:id="resOcupadas" text="0" styleClass="resumen-numero" />
+                            <Label text="Ocupadas" styleClass="resumen-texto" />
+                        </VBox>
+                        <VBox styleClass="resumen, naranja" alignment="CENTER" prefWidth="150.0">
+                            <Label fx:id="resMantenimiento" text="0" styleClass="resumen-numero" />
+                            <Label text="En mantenimiento" styleClass="resumen-texto" />
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="10.0">
+                        <Button text="Ver todas las habitaciones" styleClass="boton-principal" onAction="#irHabitaciones" />
+                        <Button text="Hacer una reserva" styleClass="boton-reservar" onAction="#irReservar" />
+                    </HBox>
+                </VBox>
+
+                <!-- Lista pequeña de habitaciones: se usa el COMPONENTE tarjeta en modo compacto -->
+                <VBox styleClass="tarjeta" spacing="10.0">
+                    <Label text="Habitaciones destacadas" styleClass="tarjeta-titulo" />
+                    <Label text="Una habitación disponible de cada tipo" styleClass="nota" />
+                    <FlowPane fx:id="panelInicio" hgap="14.0" vgap="14.0" />
+                </VBox>
+            </VBox>
+
+            <!-- ========== VISTA 2: HABITACIONES (todas, con el MISMO componente en modo completo) ========== -->
+            <VBox fx:id="vistaHabitaciones" spacing="14.0">
+                <padding>
+                    <Insets top="18.0" right="18.0" bottom="18.0" left="18.0" />
+                </padding>
+
+                <HBox styleClass="tarjeta" spacing="12.0" alignment="CENTER_LEFT">
+                    <Label text="Habitaciones" styleClass="tarjeta-titulo" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="Filtrar por estado:" styleClass="etiqueta-dato" />
+                    <ComboBox fx:id="comboFiltro" />
+                    <Label fx:id="contadorHabitaciones" text="" styleClass="nota" />
+                </HBox>
+
+                <ScrollPane fitToWidth="true" styleClass="scroll-transparente" VBox.vgrow="ALWAYS">
+                    <content>
+                        <FlowPane fx:id="panelHabitaciones" hgap="14.0" vgap="14.0">
+                            <padding>
+                                <Insets top="6.0" right="6.0" bottom="6.0" left="6.0" />
+                            </padding>
+                        </FlowPane>
+                    </content>
+                </ScrollPane>
+            </VBox>
+
+            <!-- ========== VISTA 3: RESERVAR (búsqueda + formulario de reserva) ========== -->
+            <HBox fx:id="vistaReservar" spacing="18.0">
+                <padding>
+                    <Insets top="18.0" right="18.0" bottom="18.0" left="18.0" />
+                </padding>
+
+                <!-- Columna izquierda: lista de habitaciones (datos del XML) -->
+                <VBox styleClass="tarjeta" spacing="10.0" prefWidth="260.0" minWidth="260.0">
+                    <Label text="Habitaciones del hotel" styleClass="tarjeta-titulo" />
+                    <Label text="Pulsa una para consultarla" styleClass="nota" />
+                    <ListView fx:id="listaHabitaciones" VBox.vgrow="ALWAYS" />
+                </VBox>
+
+                <!-- Columna derecha: búsqueda + reserva -->
+                <VBox spacing="18.0" HBox.hgrow="ALWAYS">
+
+                    <!-- Paso 1: buscar habitación -->
+                    <VBox styleClass="tarjeta" spacing="12.0">
+                        <Label text="1. Buscar habitación" styleClass="tarjeta-titulo" />
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="Nº de habitación" styleClass="etiqueta-dato" />
+                            <TextField fx:id="campoNumero" promptText="Ej: 111" prefWidth="110.0" onAction="#buscarHabitacion" />
+                            <Button text="Buscar" styleClass="boton-principal" onAction="#buscarHabitacion" />
+                            <Button text="Limpiar" styleClass="boton-secundario" onAction="#limpiar" />
+                        </HBox>
+
+                        <!-- Resultado de la búsqueda -->
+                        <Label fx:id="etiquetaResultado" text="Escribe un número y pulsa Buscar." styleClass="res-neutro" />
+
+                        <!-- Datos de la habitación encontrada -->
+                        <GridPane hgap="14.0" vgap="6.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="80.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="130.0" />
+                                <ColumnConstraints minWidth="80.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="130.0" />
+                            </columnConstraints>
+
+                            <Label text="Tipo" styleClass="etiqueta-dato" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                            <Label fx:id="valorTipo" text="-" styleClass="valor-dato" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                            <Label text="Planta" styleClass="etiqueta-dato" GridPane.rowIndex="0" GridPane.columnIndex="2" />
+                            <Label fx:id="valorPlanta" text="-" styleClass="valor-dato" GridPane.rowIndex="0" GridPane.columnIndex="3" />
+
+                            <Label text="Capacidad" styleClass="etiqueta-dato" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                            <Label fx:id="valorCapacidad" text="-" styleClass="valor-dato" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                            <Label text="Precio" styleClass="etiqueta-dato" GridPane.rowIndex="1" GridPane.columnIndex="2" />
+                            <Label fx:id="valorPrecio" text="-" styleClass="valor-dato" GridPane.rowIndex="1" GridPane.columnIndex="3" />
+
+                            <Label text="Vista" styleClass="etiqueta-dato" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                            <Label fx:id="valorVista" text="-" styleClass="valor-dato" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                            <Label text="Accesible" styleClass="etiqueta-dato" GridPane.rowIndex="2" GridPane.columnIndex="2" />
+                            <Label fx:id="valorAccesible" text="-" styleClass="valor-dato" GridPane.rowIndex="2" GridPane.columnIndex="3" />
+
+                            <Label text="Estado" styleClass="etiqueta-dato" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                            <Label fx:id="valorEstado" text="-" styleClass="valor-dato" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                            <Label text="Reserva" styleClass="etiqueta-dato" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                            <Label fx:id="valorReserva" text="-" styleClass="valor-dato" wrapText="true"
+                                   GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.columnSpan="3" />
+                        </GridPane>
+                    </VBox>
+
+                    <!-- Paso 2: datos de la reserva -->
+                    <VBox styleClass="tarjeta" spacing="12.0">
+                        <Label text="2. Datos de la reserva" styleClass="tarjeta-titulo" />
+
+                        <GridPane hgap="14.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="80.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="130.0" />
+                                <ColumnConstraints minWidth="80.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="130.0" />
+                            </columnConstraints>
+
+                            <Label text="Cliente" styleClass="etiqueta-dato" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                            <TextField fx:id="campoNombre" promptText="Nombre y apellidos"
+                                       GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.columnSpan="3" />
+
+                            <Label text="Email" styleClass="etiqueta-dato" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                            <TextField fx:id="campoEmail" promptText="correo@ejemplo.com"
+                                       GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="3" />
+
+                            <Label text="Entrada" styleClass="etiqueta-dato" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                            <DatePicker fx:id="fechaEntrada" promptText="Fecha de entrada"
+                                        GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                            <Label text="Salida" styleClass="etiqueta-dato" GridPane.rowIndex="2" GridPane.columnIndex="2" />
+                            <DatePicker fx:id="fechaSalida" promptText="Fecha de salida"
+                                        GridPane.rowIndex="2" GridPane.columnIndex="3" />
+
+                            <Label text="Personas" styleClass="etiqueta-dato" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                            <ComboBox fx:id="comboPersonas" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+                        </GridPane>
+
+                        <HBox spacing="14.0" alignment="CENTER_LEFT">
+                            <Button text="Confirmar reserva" styleClass="boton-reservar" onAction="#reservar" />
+                            <Label fx:id="etiquetaReserva" wrapText="true" />
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </HBox>
+
+        </StackPane>
+    </center>
+</BorderPane>

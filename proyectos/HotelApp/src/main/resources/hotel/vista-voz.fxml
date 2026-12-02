@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="hotel.VozController" alignment="CENTER" spacing="14">
+    <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+    <Label text="HotelApp · Asistente por voz" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <Label text="Pulsa el botón y di una frase, por ejemplo: Buscar reserva de Juan" wrapText="true"/>
+    <Button fx:id="btnEscuchar" text="Escuchar durante 5 segundos" onAction="#escuchar"/>
+    <Label fx:id="lblEstado" text="Estado: preparado"/>
+    <TextArea fx:id="txtResultado" editable="false" wrapText="true" prefRowCount="5"
+              promptText="Aquí aparecerá lo que has dicho..."/>
+    <Label text="En esta entrega solo se reconoce la voz; todavía no se buscan reservas." wrapText="true"/>
+</VBox>

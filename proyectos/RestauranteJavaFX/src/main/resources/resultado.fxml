@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="581.0" prefWidth="285.0" style="-fx-background-color: #8EA9FF;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ResultadoController">
+   <children>
+      <HBox prefHeight="150.0" prefWidth="224.0">
+         <children>
+            <Label prefHeight="147.0" prefWidth="285.0" style="-fx-background-color: #7AD253;" text="Gracias por la reserva" textFill="WHITE">
+               <font>
+                  <Font size="26.0" />
+               </font>
+               <padding>
+                  <Insets left="20.0" />
+               </padding>
+            </Label>
+         </children>
+      </HBox>
+      <Pane prefHeight="434.0" prefWidth="285.0">
+         <children>
+            <Label fx:id="txtNombre" layoutX="66.0" layoutY="38.0" prefHeight="48.0" prefWidth="153.0" text="Nombre y Apellidos" textFill="WHITE">
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </Label>
+            <Label fx:id="numPersonas" layoutX="80.0" layoutY="105.0" prefHeight="48.0" prefWidth="125.0" text="Nº de personas" textFill="WHITE">
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </Label>
+            <Label fx:id="hora" layoutX="122.0" layoutY="183.0" prefHeight="48.0" prefWidth="42.0" text="Hora" textFill="WHITE">
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </Label>
+            <Label fx:id="fecha" layoutX="116.0" layoutY="246.0" prefHeight="48.0" prefWidth="53.0" text="Fecha" textFill="WHITE">
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </Label>
+            <Label fx:id="cosasExtras" layoutX="116.0" layoutY="319.0" prefHeight="48.0" prefWidth="53.0" text="Extras" textFill="WHITE">
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+   </children>
+</VBox>

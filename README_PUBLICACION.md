@@ -22,3 +22,7 @@ Cada tarjeta abre una ficha con capturas, opción para volver al portfolio y des
 - `proyectos/`: demos web y fichas individuales.
 - `evidencias/`: capturas utilizadas en el portfolio.
 - `descargas/`: ZIP descargables.
+
+
+## Restaurante JavaFX
+La ficha `proyectos/restaurante.html` incluye ahora una demo web interactiva del formulario de reservas basada en las vistas FXML. El ZIP descargable conserva el proyecto JavaFX original. La demo no ejecuta JavaFX ni guarda reservas en un servidor.

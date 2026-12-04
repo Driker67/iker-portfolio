@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aplicación web de cine para configurar preferencias, consultar un catálogo, guardar películas favoritas y recibir recomendaciones según los gustos seleccionados. Incorpora reconocimiento de voz y respuestas habladas mediante funciones del navegador.">
+  <title>CineMatch · Iker Trave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f3f5f9;--surface:#fff;--ink:#12203a;--muted:#566378;--line:#d4dae5;--navy:#1d3a63;--amber:#b67700;--amber-bg:#fff4d9;--display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;--body:'Barlow',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace}
+    *{box-sizing:border-box}body{margin:0;padding:24px;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+    main{max-width:900px;margin:42px auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,5vw,52px)}
+    .eyebrow{font: .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+    h1,h2{font-family:var(--display);text-transform:uppercase;line-height:1.05}h1{font-size:clamp(3rem,8vw,5rem);margin:12px 0}h2{font-size:1.6rem;margin-top:34px}
+    p{color:var(--muted)}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tags span{border:1px solid var(--line);border-radius:5px;padding:5px 10px;font: .72rem var(--mono);color:var(--muted)}
+    .notice{padding:14px;background:var(--amber-bg);border-left:4px solid var(--amber);border-radius:6px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+    a.btn{display:inline-block;padding:11px 16px;border-radius:6px;background:var(--navy);color:white;text-decoration:none;font-weight:600}
+    a.ghost{background:white;color:var(--ink);border:1px solid var(--line)}a.btn:hover{transform:translateY(-1px)}
+    @media(max-width:600px){body{padding:12px}main{margin:18px auto}}
+  </style>
+</head>
+<body><main>
+  <div class="eyebrow">Proyecto web · DAM 2</div>
+  <h1>CineMatch</h1>
+  <p>Aplicación web de cine para configurar preferencias, consultar un catálogo, guardar películas favoritas y recibir recomendaciones según los gustos seleccionados. Incorpora reconocimiento de voz y respuestas habladas mediante funciones del navegador.</p>
+  <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span><span>Web Speech API</span></div>
+  <h2>Estado del proyecto</h2>
+  <p class="notice">Proyecto web estático. La demo se abre directamente en el navegador. El reconocimiento de voz depende del navegador y del permiso de micrófono; se recomienda Chrome o Edge.</p>
+  <div class="actions"><a class="btn" href="CineMatch/index.html" target="_blank" rel="noopener">↗ Probar online</a><a class="btn ghost" href="../descargas/CineMatch.zip" download>↓ Descargar ZIP</a><a class="btn ghost" href="https://github.com/Driker67/iker-portfolio/tree/main/proyectos/CineMatch" target="_blank" rel="noopener">⌘ Ver código en GitHub</a><a class="btn ghost" href="../index.html#proyectos">← Volver al portfolio</a></div>
+</main></body></html>

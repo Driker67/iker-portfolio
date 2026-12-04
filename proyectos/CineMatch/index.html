@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch · Tu espacio de cine</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+
+    <header class="topbar">
+        <a class="logo" href="#" id="logoInicio">
+            <span class="logo-mark">c</span> cinematch<span>.</span>
+        </a>
+
+        <nav>
+            <button class="nav-item selected" data-view="inicio">Inicio</button>
+            <button class="nav-item" data-view="catalogo">Catálogo</button>
+            <button class="nav-item" data-view="favoritos">Favoritos</button>
+            <button class="nav-item" data-view="gustos">Mis gustos</button>
+            <button class="nav-item" data-view="asistente">Asistente</button>
+        </nav>
+
+        <div class="top-actions">
+            <span id="fecha"></span>
+            <button id="temaBtn" class="theme-btn" title="Cambiar tema">◐</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Cuestionario inicial -->
+        <section id="cuestionario" class="setup-view">
+            <div class="setup-intro">
+                <p class="kicker">TU ESPACIO PERSONAL DE CINE</p>
+                <h1>Primero queremos<br><em>conocerte.</em></h1>
+                <p class="intro">Responde estas preguntas y prepararemos recomendaciones según tus gustos.</p>
+            </div>
+
+            <form id="gustosForm" class="setup-card">
+                <div class="card-label"><i></i> CONFIGURA TU PERFIL</div>
+
+                <h2>¿Qué géneros te gustan?</h2>
+                <p class="muted">Puedes seleccionar todos los que quieras.</p>
+
+                <div class="genres">
+                    <label class="genre-option"><input type="checkbox" name="generos" value="Accion"><span>Acción</span></label>
+                    <label class="genre-option"><input type="checkbox" name="generos" value="Ciencia ficcion"><span>Ciencia ficción</span></label>
+                    <label class="genre-option"><input type="checkbox" name="generos" value="Comedia"><span>Comedia</span></label>
+                    <label class="genre-option"><input type="checkbox" name="generos" value="Drama"><span>Drama</span></label>
+                    <label class="genre-option"><input type="checkbox" name="generos" value="Animacion"><span>Animación</span></label>
+                    <label class="genre-option"><input type="checkbox" name="generos" value="Terror"><span>Terror</span></label>
+                    <label class="genre-option"><input type="checkbox" name="generos" value="Aventura"><span>Aventura</span></label>
+                    <label class="genre-option"><input type="checkbox" name="generos" value="Suspense"><span>Suspense</span></label>
+                </div>
+
+                <div class="question">
+                    <label for="notaMinima">¿Qué nota mínima te gusta?</label>
+                    <select id="notaMinima">
+                        <option value="0">No me importa la nota</option>
+                        <option value="7">Más de 7</option>
+                        <option value="8">Más de 8</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="epoca">¿Qué películas prefieres?</label>
+                    <select id="epoca">
+                        <option value="todas">Me da igual la época</option>
+                        <option value="recientes">De 2010 en adelante</option>
+                        <option value="clasicas">Anteriores a 2010</option>
+                    </select>
+                </div>
+
+                <p id="errorGustos" class="error"></p>
+                <button class="main-button" type="submit">Ver mis recomendaciones ↗</button>
+                <button class="assistant-start-button" type="button" id="entrarAsistenteBtn">
+                    <span>⌁</span> Prefiero hablar con CineMatch
+                </button>
+                <p class="setup-help">El menú estará disponible después de configurar tus gustos o entrar al asistente.</p>
+            </form>
+        </section>
+
+        <!-- Aplicación principal -->
+        <div id="aplicacion" class="hidden">
+
+            <section id="inicio-view" class="page-section">
+                <div class="welcome">
+                    <div>
+                        <p class="kicker">TU ESPACIO PERSONAL</p>
+                        <h1>Hola, amante<br>del <em>cine.</em></h1>
+                        <p class="intro">Hemos preparado una selección basándonos en tus gustos.</p>
+                    </div>
+                    <div class="date-card">
+                        <span>✳</span>
+                        <strong id="fechaGrande"></strong>
+                        <small>UNA PELÍCULA A LA VEZ</small>
+                    </div>
+                </div>
+
+                <div class="dashboard">
+                    <section class="assistant-card">
+                        <div class="card-label"><i></i> TUS RECOMENDACIONES <small>HECHAS PARA TI</small></div>
+                        <h2>Creemos que te pueden gustar</h2>
+                        <p class="muted">Estas películas coinciden con los géneros y preferencias que has elegido.</p>
+                        <div id="recomendaciones" class="movie-grid"></div>
+                    </section>
+
+                    <aside class="right-col">
+                        <section class="focus-card">
+                            <div class="focus-title">TU PERFIL <span>✳</span></div>
+                            <strong id="numeroGeneros">0</strong>
+                            <h3>géneros seleccionados</h3>
+                            <p id="resumenGustos"></p>
+                            <button class="soft-button" data-view="gustos">Cambiar mis gustos</button>
+                        </section>
+
+                        <section class="examples-card">
+                            <div class="examples-heading">
+                                <h3>Prueba a buscar</h3>
+                                <small>POR VOZ</small>
+                            </div>
+                            <div class="voice-row">
+                                <button id="microBtn" class="mic" title="Buscar por voz">⌁</button>
+                                <div>
+                                    <strong id="vozTitulo">Te escucho cuando quieras</strong>
+                                    <small id="vozEstado">Pulsa el botón y di una película</small>
+                                </div>
+                            </div>
+                            <button id="vozRespuestaBtn" class="voice-toggle">🔊 Respuestas habladas activadas</button>
+                            <button id="abrirAsistenteBtn" class="soft-button">Hablar con CineMatch ↗</button>
+                        </section>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="catalogo-view" class="page-section hidden">
+                <div class="section-title">
+                    <div>
+                        <p class="kicker">DESCUBRE ALGO NUEVO</p>
+                        <h1>Catálogo<span>.</span></h1>
+                        <p class="intro">Busca una película o filtra por género.</p>
+                    </div>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="buscarTexto" placeholder="Escribe el título de una película...">
+                    <select id="filtroGenero">
+                        <option value="">Todos los géneros</option>
+                        <option value="Accion">Acción</option>
+                        <option value="Ciencia ficcion">Ciencia ficción</option>
+                        <option value="Comedia">Comedia</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Animacion">Animación</option>
+                        <option value="Terror">Terror</option>
+                        <option value="Aventura">Aventura</option>
+                        <option value="Suspense">Suspense</option>
+                    </select>
+                    <button id="buscarBtn" class="main-button">Buscar</button>
+                    <button id="microCatalogoBtn" class="soft-button">⌁ Voz</button>
+                </div>
+                <p id="mensajeCatalogo" class="status-message"></p>
+                <div id="listaPeliculas" class="movie-grid"></div>
+            </section>
+
+            <section id="asistente-view" class="page-section hidden">
+                <div class="section-title">
+                    <div>
+                        <p class="kicker">TU AYUDANTE DE CINE</p>
+                        <h1>Habla con CineMatch<span>.</span></h1>
+                        <p class="intro">Cuéntame qué películas te gustan y buscaré recomendaciones parecidas.</p>
+                    </div>
+                </div>
+
+                <div class="chat-card">
+                    <div class="chat-top">
+                        <div class="assistant-avatar">c</div>
+                        <div><strong>CineMatch</strong><small>Asistente de cine · modo sin IA</small></div>
+                        <span class="online-dot"></span>
+                    </div>
+                    <div id="chatMensajes" class="chat-messages" aria-live="polite">
+                        <div class="chat-message assistant-message">¡Hola! Cuéntame qué tipo de películas te gustan. Por ejemplo: «Me gusta la acción» o «Me gustan películas como El club de la lucha».</div>
+                    </div>
+                    <div class="chat-examples">
+                        <button class="example-question" data-message="Me gusta la acción">Me gusta la acción</button>
+                        <button class="example-question" data-message="Me gustan las películas como El club de la lucha">Películas como El club de la lucha</button>
+                        <button class="example-question" data-message="Recomiéndame una película">Recomiéndame una película</button>
+                    </div>
+                    <div class="chat-input-row">
+                        <input type="text" id="chatTexto" placeholder="Escribe tu mensaje...">
+                        <button id="chatMicrofono" class="soft-button voice-chat-button" title="Hablar por voz">🎙 Hablar</button>
+                        <button id="chatEnviar" class="main-button">Enviar</button>
+                    </div>
+                    <p id="chatEstado" class="chat-status">Escribe tu mensaje o pulsa «Hablar» y dicta tu pregunta. CineMatch responderá también con voz.</p>
+                </div>
+            </section>
+
+            <section id="favoritos-view" class="page-section hidden">
+                <div class="section-title">
+                    <div>
+                        <p class="kicker">TU LISTA PERSONAL</p>
+                        <h1>Mis favoritos<span>.</span></h1>
+                        <p class="intro">Películas que quieres tener siempre a mano.</p>
+                    </div>
+                </div>
+                <div id="listaFavoritos" class="movie-grid"></div>
+            </section>
+
+            <section id="gustos-view" class="page-section hidden">
+                <div class="section-title">
+                    <div>
+                        <p class="kicker">PERSONALIZA TU EXPERIENCIA</p>
+                        <h1>Mis gustos<span>.</span></h1>
+                        <p class="intro">Puedes cambiar tus respuestas cuando quieras.</p>
+                    </div>
+                </div>
+
+                <form id="editarGustosForm" class="setup-card">
+                    <h2>¿Qué géneros te gustan?</h2>
+                    <p class="muted">Selecciona tus géneros favoritos.</p>
+                    <div class="genres">
+                        <label class="genre-option"><input type="checkbox" name="generosEditar" value="Accion"><span>Acción</span></label>
+                        <label class="genre-option"><input type="checkbox" name="generosEditar" value="Ciencia ficcion"><span>Ciencia ficción</span></label>
+                        <label class="genre-option"><input type="checkbox" name="generosEditar" value="Comedia"><span>Comedia</span></label>
+                        <label class="genre-option"><input type="checkbox" name="generosEditar" value="Drama"><span>Drama</span></label>
+                        <label class="genre-option"><input type="checkbox" name="generosEditar" value="Animacion"><span>Animación</span></label>
+                        <label class="genre-option"><input type="checkbox" name="generosEditar" value="Terror"><span>Terror</span></label>
+                        <label class="genre-option"><input type="checkbox" name="generosEditar" value="Aventura"><span>Aventura</span></label>
+                        <label class="genre-option"><input type="checkbox" name="generosEditar" value="Suspense"><span>Suspense</span></label>
+                    </div>
+                    <div class="question">
+                        <label for="notaEditar">Nota mínima</label>
+                        <select id="notaEditar">
+                            <option value="0">No me importa la nota</option>
+                            <option value="7">Más de 7</option>
+                            <option value="8">Más de 8</option>
+                        </select>
+                    </div>
+                    <div class="question">
+                        <label for="epocaEditar">Época</label>
+                        <select id="epocaEditar">
+                            <option value="todas">Me da igual la época</option>
+                            <option value="recientes">De 2010 en adelante</option>
+                            <option value="clasicas">Anteriores a 2010</option>
+                        </select>
+                    </div>
+                    <p id="errorEditar" class="error"></p>
+                    <button class="main-button" type="submit">Guardar mis gustos ↗</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <strong>cinematch.</strong>
+        <span>Encuentra historias que van contigo.</span>
+    </footer>
+</div>
+
+<script src="peliculas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

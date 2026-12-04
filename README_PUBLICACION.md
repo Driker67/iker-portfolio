@@ -1,42 +1,24 @@
-# Publicar el portfolio en Vercel
+# Iker Trave Molina — Portfolio
 
-## Estructura correcta
-Este paquete está preparado para que `index.html` esté directamente en la raíz.
-No abras ni publiques únicamente la carpeta `proyectos`.
+Portfolio personal con proyectos académicos y aplicaciones web.
 
-```text
-iker-portfolio/
-├── index.html
-├── ENLACES_PROYECTOS.md
-├── evidencias/
-├── descargas/
-└── proyectos/
-    ├── CineMatch/
-    │   └── index.html
-    ├── MaquiPro/
-    │   └── index.html
-    ├── OrbitAsistente/
-    │   └── index.html
-    ├── HotelApp/
-    └── RestauranteJavaFX/
-```
+## Publicación en Vercel
 
-## Publicar mediante Drop to Deploy
-1. Descomprime este ZIP.
-2. En Vercel, crea un proyecto nuevo y selecciona la carpeta `iker-portfolio` descomprimida.
-3. Comprueba que la carpeta seleccionada contiene directamente `index.html` y `proyectos/`.
-4. No selecciones `proyectos`, `OrbitAsistente` ni ninguna subcarpeta.
-5. No hace falta Build Command ni Output Directory para este sitio HTML estático.
+- La página principal es `index.html` en la raíz.
+- Importa este repositorio de GitHub en Vercel dejando **Root Directory** como `./` (raíz del repositorio).
+- No selecciones `proyectos/` como carpeta raíz.
+- Para un sitio HTML/CSS/JavaScript estático, no hace falta configurar un framework.
+- Después de cada `git push`, Vercel puede desplegar los cambios automáticamente si el repositorio está conectado.
 
-## Publicar conectado a GitHub
-1. Sube el contenido de esta carpeta al repositorio `Driker67/iker-portfolio`, manteniendo `index.html` en la raíz del repositorio.
-2. En Vercel, importa ese repositorio.
-3. En Project Settings, deja Root Directory en `./`.
-4. Framework Preset: Other. Build Command vacío. Output Directory vacío o `.` si Vercel lo solicita.
-5. Cada `git push` a la rama configurada generará un nuevo despliegue.
+## Proyectos
 
-## Comprobación
-- La dirección principal `/` debe mostrar el portfolio de Iker Trave Molina.
-- `/proyectos/CineMatch/` debe mostrar CineMatch.
-- `/proyectos/MaquiPro/` debe mostrar MaquiPro.
-- `/proyectos/OrbitAsistente/` debe mostrar Orbit.
+Cada tarjeta abre una ficha con capturas, opción para volver al portfolio y descarga ZIP.
+- CineMatch, MaquiPro y Orbit Asistente tienen una demo web dentro de `proyectos/`.
+- HotelApp y Restaurante JavaFX son aplicaciones de escritorio. Sus fichas muestran capturas y permiten descargar el código; no se ejecutan directamente en el navegador.
+
+## Enlaces y estructura
+
+- `index.html`: portfolio principal.
+- `proyectos/`: demos web y fichas individuales.
+- `evidencias/`: capturas utilizadas en el portfolio.
+- `descargas/`: ZIP descargables.
